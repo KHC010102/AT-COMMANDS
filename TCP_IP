@@ -1,0 +1,66 @@
+******************____________TCP/IP_________________*********************
+	1.BUFFER MODE
+AT
+ATE0
+AT+CPIN?
+AT+CSQ
+AT+CREG?
+AT+CGREG?
+AT+QICSGP=1,1,"airtelgprs.com","","",0
+AT+QIACT=1
+AT+QIACT?
+AT+QIOPEN=1,0,"TCP","122.175.45.16",4571,0,0(Buffer Mode)
+AT+QISEND=0
+-->HELLO
+AT+QICLOSE=0
+AT+QIDEACT=1
+
+	3.TRANSPARENT MODE
+AT
+ATE0
+AT+CPIN
+AT+CSQ
+AT+CREG?
+AT+CGREG?
+AT+QICSGP=1,1,"airtelgprs.com","","",0
+AT+QIACT=1
+AT+QIACT?
+AT+QICFG="transpktsize",1024
+AT+QIOPEN=1,0,"TCP","122.175.45.16",4571,0,2(Buffer Mode)
+--->connect
+	data1
+	data2
+	dataN
+	+++(exit)
+AT+QICLOSE=0
+AT+QIDEACT=1
+
+
+******************____________TCP/IP(DOWNLINK FILE DATA)_________________*********************
+AT+CFUN=1,1
+AT
+ATE0
+AT+CPIN?
+AT+CSQ
+AT+CREG?
+AT+CGREG?
+AT+QICSGP=1,1,"airtelgprs.com","","",0
+AT+QIACT=1
+AT+QIACT?
+AT+QIOPEN=1,0,"TCP","122.175.45.16",5440,0,0(Buffer Mode)
+AT+QISEND=0
+--->COMMAND-->GETFILE0x1A
+	      response-->+QIRD:"recv",0
+
+AT+QIRD=0,0
+	      response-->+QIRD: 9116,0,9116
+AT+QIRD=0,1024
+	      response-->+QIRD:1024
+
+AT+QIRD=0,0
+	      response-->+QIRD: 9116,1024,8092
+AT+QIRD=0,1024
+	      response-->+QIRD:1024
+
+AT+QICLOSE=0
+AT+QIDEACT=1
