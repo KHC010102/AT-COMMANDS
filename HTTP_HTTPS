@@ -95,3 +95,28 @@ AT+QHTTPPOST=98,80,80
 ---->Connect
 		Message = Hello_iam_quectel................................n
 AT+QHTTPREAD=80
+
+
+******************____________HTTP(DOWNLINK FILE DATA)_________________*********************
+AT
+ATE0
+AT+CPIN?
+AT+CSQ
+AT+CREG?
+AT+CGREG?
+AT+QICSGP=1,1,"airtelgprs.com","","",0
+AT+QIACT=1
+AT+QIACT?
+AT+QHTTPCFG?
+AT+QHTTPCFG="contextid",1
+AT+QHTTPCFG="responseheader",1
+AT+QHTTPCFG="contenttype",1    (Text)
+AT+QHTTPURL=50,80
+---->connect
+	http://122.175.45.16:5441/download?command=GETTEXT
+AT+QHTTPURL=52,80
+---->connect
+	http://10.10.130.31:80/FOTA/download?command=GETTEXT
+AT+QHTTPGET=80
+---->response (0,200,5130)
+AT+QHTTPREAD=80
