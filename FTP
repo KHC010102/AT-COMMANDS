@@ -1,0 +1,18 @@
+******************____________FTP_________________*********************
+AT
+ATE0
+AT+CPIN
+AT+CSQ
+AT+CREG?
+AT+CGREG?
+AT+QICSGP=1,1,"airtelgprs.com","","",0
+AT+QIACT=1
+AT+QIACT?
+AT+QFTPCFG=?
+AT+QFTPCFG="account","test","test"
+AT+QFTPCFG="filetype",1
+AT+QFTPCFG="transmode",1
+AT+QFTPCFG="rsptimeout",90
+AT+QFTPCFG="contextid",1
+AT+QFTPOPEN="122.175.45.16",21
++QFTPOPEN:  601,0
