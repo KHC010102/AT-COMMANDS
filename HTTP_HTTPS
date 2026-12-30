@@ -1,0 +1,97 @@
+******************____________HTTP_________________*********************
+	1.GET
+AT
+ATE0
+AT+CPIN
+AT+CSQ
+AT+CREG?
+AT+CGREG?
+AT+QICSGP=1,1,"airtelgprs.com","","",0
+AT+QIACT=1
+AT+QIACT?
+AT+QHTTPCFG?
+AT+QHTTPCFG="contextid",1
+AT+QHTTPCFG="responseheader",1
+AT+QHTTPCFG="contenttype",1    (Text)
+AT+QHTTPURL=25,80
+---->connect
+	http://122.175.45.16:5440
+AT+QHTTPGET=80
+---->response (0,200,49)
+AT+QHTTPREAD=80
+
+	2.POST
+AT
+ATE0
+AT+CPIN
+AT+CSQ
+AT+CREG?
+AT+CGREG?
+AT+QICSGP=1,1,"airtelgprs.com","","",0
+AT+QIACT=1
+AT+QIACT?
+AT+QHTTPCFG?
+AT+QHTTPCFG="contextid",1
+AT+QHTTPCFG="contenttype",1
+AT+QHTTPURL=25,80
+---->connect
+	http://122.175.45.16:5440
+AT+QHTTPPOST=20,80,80
+---->Message_Hello Quectel (0,200,49)
+AT+QHTTPREAD=80
+		
+		
+******************____________HTTPS_________________*********************
+	1.GET
+AT
+ATE0
+AT+CPIN?
+AT+CSQ
+AT+CREG?
+AT+CGREG?
+AT+QICSGP=1,1,"airtelgprs.com","","",0
+AT+QIACT=1
+AT+QIACT?
+AT+QHTTPCFG?
+AT+QHTTPCFG="contextid",1
+AT+QHTTPCFG="responseheader",1
+AT+QHTTPCFG="sslctxid",1
+AT+QSSLCFG="sslversion",1,4
+AT+QSSLCFG="ciphersuite",1,0xFFFF
+AT+QSSLCFG="seclevel",1,0
+   AT+QSSLCFG="sni",1,1
+   AT+QSSLCFG="ignorelocaltime",1,1
+   AT+QHTTPURL=55,80
+---->connect
+https://rbms.mahadiscom.in/OTA/download?command=GETTEXT
+AT+QHTTPGET=80
+---->response (0,200,49)
+AT+QHTTPREAD=80
+---->received get request july 04 17:30:0 IST 2026
+
+	2.POST	
+AT
+ATE0
+AT+CPIN
+AT+CSQ
+AT+CREG?
+AT+CGREG?
+AT+QICSGP=1,1,"airtelgprs.com","","",0
+AT+QIACT=1
+AT+QIACT?
+AT+QHTTPCFG?
+AT+QHTTPCFG="contextid",1
+AT+QHTTPCFG="contenttype",1    (Text)
+
+AT+QHTTPCFG="sslctxid",1
+AT+QSSLCFG="sslversion",1,4
+AT+QSSLCFG="ciphersuite",1,0xFFFF
+AT+QSSLCFG="seclevel",1,0
+
+AT+QHTTPURL=25,80
+---->connect
+	http://122.175.45.16:5440
+AT+QHTTPPOST=98,80,80
+---->Connect
+		Message = Hello_iam_quectel................................n
+AT+QHTTPREAD=80
